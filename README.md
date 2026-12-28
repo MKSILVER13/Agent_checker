@@ -28,7 +28,7 @@ pip install -r requirements.txt
 Copy-Item .env.example .env
 ```
 
-Fill in `GEMINI_API_KEY`, `TWILIO_AUTH_TOKEN`, and `PUBLIC_BASE_URL` in `.env`. In Twilio, set the phone number's incoming Voice webhook to:
+Fill in `GEMINI_API_KEY`, `TWILIO_ACCOUNT_SID`, `TWILIO_AUTH_TOKEN`, and `PUBLIC_BASE_URL` in `.env`. For incoming calls, set the phone number's Voice webhook once to:
 
 ```text
 https://YOUR_PUBLIC_HOST/voice
@@ -40,6 +40,14 @@ Use `POST` for the webhook method. Then start the server:
 python main.py
 ```
 
+For an outbound call, keep the app and tunnel running, set `TWILIO_FROM_NUMBER` to your Twilio number, and run this in another terminal:
+
+```powershell
+python main.py call +15551234567
+```
+
+The command creates the call through Twilio's REST API and passes the app's `/voice` URL with that request, so you do not need to enter a per-call URL in the Twilio console. Twilio still needs the public tunnel to reach `/voice` and `/media-stream`. Incoming calls still require the phone number's Voice webhook above. Trial accounts may require a verified destination number and an allowed destination country.
+
 The local health endpoint is `http://127.0.0.1:8000/health`. For a Twilio trial, call from a verified phone number. Trial calls have a Twilio announcement and trial limits.
 
 ## Environment settings
@@ -49,6 +57,9 @@ The local health endpoint is `http://127.0.0.1:8000/health`. For a Twilio trial,
 | `GEMINI_API_KEY` | Authenticates the Live API session | Required |
 | `GEMINI_LIVE_MODEL` | Gemini Live model ID | `gemini-2.5-flash-native-audio-preview-12-2025` |
 | `TWILIO_AUTH_TOKEN` | Verifies inbound Twilio webhook and stream signatures | Required |
+| `TWILIO_ACCOUNT_SID` | Twilio account or subaccount SID used by the REST API | Required for outbound calls |
+| `TWILIO_API_KEY_SID` / `TWILIO_API_KEY_SECRET` | Optional REST API credentials; set both together | Optional |
+| `TWILIO_FROM_NUMBER` | Twilio number used as the outbound caller ID | Required for outbound calls |
 | `PUBLIC_BASE_URL` | External HTTPS URL used to construct the Twilio WSS stream URL | Required |
 | `PHONE_DIGITS` | Required phone digit count after normalization | `11` |
 | `FORM_DATA_DIR` | Per-call JSON record directory | `data/live_forms` |
@@ -60,12 +71,12 @@ Use fictional caller information while developing with free-tier services. Googl
 
 ```text
 Agent_checker/
-├── main.py                         # Starts the live FastAPI/Uvicorn server
-├── simulate.py                     # Previous scenario runner, kept for comparison
+├── main.py                         # Starts the server or initiates an outbound API call
 ├── live/
 │   ├── app.py                      # Twilio webhooks, media stream, Gemini session bridge
 │   ├── store.py                    # Per-call JSON writes, readback, and audit events
-│   └── validator.py                # Independent field validation and call state
+│   ├── validator.py                # Independent field validation and call state
+│   └── twilio_calls.py             # Outbound Twilio REST API calls
 ├── data/
 │   └── live_forms/                 # Runtime JSON record per Twilio call
 ├── reports/
@@ -82,5 +93,5 @@ Agent_checker/
 - Gemini Live uses its function-calling interface. The Python app executes the field validator and JSON write, then returns a `FunctionResponse` to the active session so Gemini can continue speaking.
 - Twilio's bidirectional stream is the phone-audio transport. The app converts between Twilio's μ-law 8 kHz stream and Gemini's PCM audio rates.
 - JSON records are separate per call ID; tool events are appended to a JSONL trace. Do not place real customer data in a public repository.
-- This version is inbound-call oriented. It does not yet add outbound dialing, human call transfer, production hosting, or a Telli API adapter.
-- Run `python main.py` to start the live phone service. The old simulation source is not in the active project tree; it is available in the zip archive.
+- Outbound calls are started through the Twilio REST API. The public tunnel remains necessary for the real-time media WebSocket.
+- Run `python main.py` to start the live phone service. The previous simulation is available in the zip archive.

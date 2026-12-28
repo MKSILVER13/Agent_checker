@@ -4,6 +4,7 @@ import asyncio
 import audioop
 import base64
 import json
+import logging
 import os
 import re
 from pathlib import Path
@@ -30,6 +31,14 @@ TWILIO_AUTH_TOKEN = os.getenv("TWILIO_AUTH_TOKEN", "")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "")
 
 app = FastAPI(title="Live Form-Filling Voice Agent")
+logger = logging.getLogger("live.twilio_webhook")
+logger.setLevel(logging.INFO)
+if not logger.handlers:
+    diagnostic_handler = logging.StreamHandler()
+    diagnostic_handler.setLevel(logging.INFO)
+    diagnostic_handler.setFormatter(logging.Formatter("%(asctime)s %(levelname)s %(message)s"))
+    logger.addHandler(diagnostic_handler)
+logger.propagate = False
 
 TOOL_DECLARATION = {
     "name": "save_confirmed_field",
@@ -83,8 +92,25 @@ async def voice_webhook(request: Request) -> Response:
     body = (await request.body()).decode("utf-8", errors="replace")
     params = {key: values[-1] for key, values in parse_qs(body, keep_blank_values=True).items()}
     public_url = f"{PUBLIC_BASE_URL}{request.url.path}"
-    signature = request.headers.get("x-twilio-signature", "")
-    if not _valid_twilio_signature(public_url, params, signature):
+    signature_header_name = next(
+        (
+            name
+            for name in ("x-twilio-signature", "http_x_twilio_signature")
+            if request.headers.get(name)
+        ),
+        "",
+    )
+    signature = request.headers.get(signature_header_name, "")
+    signature_valid = _valid_twilio_signature(public_url, params, signature)
+    logger.info(
+        "Twilio /voice validation: path=%s public_url=%s signature_header_name=%s signature_present=%s signature_valid=%s",
+        request.url.path,
+        public_url,
+        signature_header_name or "none",
+        bool(signature),
+        signature_valid,
+    )
+    if not signature_valid:
         return PlainTextResponse("Invalid Twilio signature", status_code=403)
 
     ws_url = "wss://" + PUBLIC_BASE_URL.removeprefix("https://").removeprefix("http://") + "/media-stream"

@@ -4,3 +4,5 @@ __pycache__/
 *.py[cod]
 data/live_forms/*.json
 reports/live_traces/*.jsonl
+logs/
+image.png
