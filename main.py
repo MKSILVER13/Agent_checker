@@ -12,10 +12,10 @@ if __name__ == "__main__":
     if len(sys.argv) > 1 and sys.argv[1] == "call":
         if len(sys.argv) != 3:
             raise SystemExit("Usage: python main.py call +15551234567")
-        from live.twilio_calls import place_outbound_call
+        from live.vonage_calls import place_outbound_call
 
         call = place_outbound_call(sys.argv[2])
-        print(f"Started Twilio call {call.sid} (status: {call.status}).")
+        print(f"Started Vonage call {call.get('uuid', 'unknown')} (status: {call.get('status', 'started')}).")
         raise SystemExit(0)
 
     uvicorn.run(

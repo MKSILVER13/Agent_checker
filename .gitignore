@@ -6,3 +6,4 @@ data/live_forms/*.json
 reports/live_traces/*.jsonl
 logs/
 image.png
+*.key
