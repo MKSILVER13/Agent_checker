@@ -16,13 +16,25 @@ from fastapi.responses import JSONResponse, PlainTextResponse
 from google import genai
 from google.genai import types
 
+from live.agents.date_options import LocalDateOptionAgent
+from live.agents.form_schema import DummyFormSchemaAgent
 from live.store import LiveFormStore
 from live.validator import FormValidator, LiveCallState
+from live.workflow import FormWorkflow
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FORMS_DIR = Path(os.getenv("FORM_DATA_DIR", str(ROOT / "data" / "live_forms")))
-TRACES_DIR = Path(os.getenv("LIVE_TRACE_DIR", str(ROOT / "reports" / "live_traces")))
+
+
+def _project_path(variable: str, default: Path) -> Path:
+    configured = Path(os.getenv(variable, str(default))).expanduser()
+    if not configured.is_absolute():
+        configured = ROOT / configured
+    return configured.resolve()
+
+
+FORMS_DIR = _project_path("FORM_DATA_DIR", ROOT / "data" / "live_forms")
+TRACES_DIR = _project_path("LIVE_TRACE_DIR", ROOT / "reports" / "live_traces")
 MODEL = os.getenv("GEMINI_LIVE_MODEL", "gemini-2.5-flash-native-audio-preview-12-2025")
 PHONE_DIGITS = int(os.getenv("PHONE_DIGITS", "11"))
 PUBLIC_BASE_URL = os.getenv("PUBLIC_BASE_URL", "").rstrip("/")
@@ -38,7 +50,10 @@ if not logger.handlers:
     logger.addHandler(handler)
 logger.propagate = False
 
-TOOL_DECLARATION = {
+FIELD_SCHEMA = DummyFormSchemaAgent().get_form_schema()
+FIELD_NAMES = [field["name"] for field in FIELD_SCHEMA]
+
+SAVE_TOOL_DECLARATION = {
     "name": "save_confirmed_field",
     "description": (
         "Submit one field after reading the value back to the caller and hearing confirmation. "
@@ -48,26 +63,72 @@ TOOL_DECLARATION = {
     "parameters": {
         "type": "OBJECT",
         "properties": {
-            "field_name": {"type": "STRING", "enum": ["name", "phone", "email", "appointment_preference"]},
+            "field_name": {"type": "STRING", "enum": FIELD_NAMES},
             "value": {"type": "STRING"},
             "caller_confirmed": {"type": "BOOLEAN"},
         },
         "required": ["field_name", "value", "caller_confirmed"],
     },
 }
-COMPLETION_TOOL_DECLARATION = {
-    "name": "check_form_complete",
-    "description": "Read the saved JSON form and verify all four required fields before claiming completion.",
+GET_NEXT_FIELD_TOOL_DECLARATION = {
+    "name": "get_next_form_field",
+    "description": "Get the deterministic next unfinished field, respecting the caller's deferred-field queue.",
     "parameters": {"type": "OBJECT", "properties": {}, "required": []},
 }
-SYSTEM_INSTRUCTION = """You are a friendly, concise voice assistant completing a four-field form.
-Collect full name, phone number, email address, and appointment preference, one at a time.
-Repeat the name, phone number, and email back clearly and ask whether you heard them correctly.
-Do not call save_confirmed_field until the caller confirms that field. After all fields save,
-call check_form_complete and say the form is complete only if it returns complete true. If a
-save fails, follow say_to_caller from the tool result and let the caller correct or repeat it.
-If the tool says handoff is true, explain that the form is incomplete and a person needs to
-help. Never invent a value or claim a save that the tool did not verify."""
+DEFER_FIELD_TOOL_DECLARATION = {
+    "name": "defer_form_field",
+    "description": "Defer an unfinished field until the end when the caller asks to skip it for now.",
+    "parameters": {
+        "type": "OBJECT",
+        "properties": {"field_name": {"type": "STRING", "enum": FIELD_NAMES}},
+        "required": ["field_name"],
+    },
+}
+SELECT_FIELD_TOOL_DECLARATION = {
+    "name": "select_form_field",
+    "description": "Select an unfinished/deferred field after the caller chooses which one to fill next.",
+    "parameters": {
+        "type": "OBJECT",
+        "properties": {"field_name": {"type": "STRING", "enum": FIELD_NAMES}},
+        "required": ["field_name"],
+    },
+}
+OFFER_DATES_TOOL_DECLARATION = {
+    "name": "offer_appointment_dates",
+    "description": "Get exactly three new future weekday date suggestions. Repeated calls never return dates already offered in this call.",
+    "parameters": {"type": "OBJECT", "properties": {}, "required": []},
+}
+COMPLETION_TOOL_DECLARATION = {
+    "name": "check_form_complete",
+    "description": "Read the saved JSON form and verify every required field from the form schema before claiming completion.",
+    "parameters": {"type": "OBJECT", "properties": {}, "required": []},
+}
+
+
+def _build_system_instruction(fields: list[dict[str, str]]) -> str:
+    field_list = ", ".join(f"{field['name']} ({field['label']})" for field in fields)
+    return f"""You are a friendly, concise caller-facing voice gatherer completing a form.
+The deterministic form-schema agent supplied these required fields in order: {field_list}.
+Ask one field at a time and use get_next_form_field to follow the workflow's active/deferred order.
+Repeat back name, phone, and email clearly. Do not save any value until the caller confirms it.
+
+If the caller asks to skip a field, call defer_form_field for that field. If its result has
+must_choose_now true, tell the caller all unfinished fields are deferred and ask which field
+they want to fill now; then call select_form_field with their choice. Do not silently skip a
+field or let the form be reported complete while any required field remains unfinished.
+
+For appointment_preference, call offer_appointment_dates and offer exactly those three dates.
+If the caller rejects all three, call the tool again for three different dates; never repeat a
+date already offered during this call. If the caller proposes a specific date, repeat and
+confirm it as a preference, but do not claim it is available or booked. These are suggestions,
+not live calendar availability.
+
+If the caller gives an unclear answer, ask a short clarification. Accept corrections and
+revalidate/resave the corrected field. On successful save, use get_next_form_field to continue.
+After all fields are verified, call check_form_complete and claim completion only if it returns
+complete true. On save failure or mismatch, follow the tool's say_to_caller guidance. If the
+tool says handoff is true, explain that the form is incomplete and offer a person to help.
+Never invent a value, date, availability, or successful save."""
 
 
 @app.get("/health")
@@ -119,8 +180,22 @@ async def media_stream(websocket: WebSocket) -> None:
             trace_path=TRACES_DIR / f"{call_id}.jsonl",
             phone_digits=PHONE_DIGITS,
         )
-        form_store = LiveFormStore(state, FormValidator(phone_digits=PHONE_DIGITS))
-        form_store.log("call_started", provider="vonage", model=MODEL)
+        schema_agent = DummyFormSchemaAgent()
+        field_schema = schema_agent.get_form_schema()
+        form_store = LiveFormStore(
+            state,
+            FormValidator(phone_digits=PHONE_DIGITS),
+            required_fields=[field["name"] for field in field_schema],
+        )
+        workflow = FormWorkflow(field_schema)
+        date_agent = LocalDateOptionAgent()
+        form_store.log(
+            "call_started",
+            provider="vonage",
+            model=MODEL,
+            form_schema_agent="dummy_deterministic",
+            fields=field_schema,
+        )
         logger.info("Vonage media WebSocket connected")
 
         client = genai.Client(api_key=GEMINI_API_KEY, http_options={"api_version": "v1beta"})
@@ -128,14 +203,22 @@ async def media_stream(websocket: WebSocket) -> None:
             "response_modalities": ["AUDIO"],
             "input_audio_transcription": {},
             "output_audio_transcription": {},
-            "system_instruction": SYSTEM_INSTRUCTION,
-            "tools": [{"function_declarations": [TOOL_DECLARATION, COMPLETION_TOOL_DECLARATION]}],
+            "system_instruction": _build_system_instruction(field_schema),
+            "tools": [{"function_declarations": [
+                SAVE_TOOL_DECLARATION,
+                GET_NEXT_FIELD_TOOL_DECLARATION,
+                DEFER_FIELD_TOOL_DECLARATION,
+                SELECT_FIELD_TOOL_DECLARATION,
+                OFFER_DATES_TOOL_DECLARATION,
+                COMPLETION_TOOL_DECLARATION,
+            ]}],
         }
+        first_field = workflow.get_next_field()["field"]
         async with client.aio.live.connect(model=MODEL, config=config) as session:
             await session.send_client_content(
-                turns={"parts": [{"text": "Greet the caller and begin by asking for their full name."}]}
+                turns={"parts": [{"text": f"Greet the caller and begin by asking for the {first_field['label']}."}]}
             )
-            await _bridge_call(websocket, session, form_store)
+            await _bridge_call(websocket, session, form_store, workflow, date_agent)
         form_store.log("call_ended")
     except WebSocketDisconnect:
         logger.info("Vonage media WebSocket disconnected")
@@ -147,7 +230,13 @@ async def media_stream(websocket: WebSocket) -> None:
             pass
 
 
-async def _bridge_call(websocket: WebSocket, session, form_store: LiveFormStore) -> None:
+async def _bridge_call(
+    websocket: WebSocket,
+    session,
+    form_store: LiveFormStore,
+    workflow: FormWorkflow,
+    date_agent: LocalDateOptionAgent,
+) -> None:
     output_rate_state = None
 
     def make_audio_stats() -> dict[str, float | int | None]:
@@ -283,8 +372,25 @@ async def _bridge_call(websocket: WebSocket, session, form_store: LiveFormStore)
                             result = form_store.save_confirmed_field(
                                 field_name=str(args.get("field_name", "")),
                                 value=str(args.get("value", "")),
-                                caller_confirmed=bool(args.get("caller_confirmed", False)),
+                                caller_confirmed=args.get("caller_confirmed") is True,
                             )
+                            if result.get("success") == 1:
+                                next_progress = workflow.mark_completed(str(args.get("field_name", "")))
+                                result["next_field"] = next_progress["field"]
+                                result["deferred_fields"] = next_progress["deferred_fields"]
+                        elif call.name == "get_next_form_field":
+                            result = workflow.get_next_field()
+                        elif call.name == "defer_form_field":
+                            args = call.args or {}
+                            result = workflow.defer_field(str(args.get("field_name", "")))
+                            form_store.log("field_deferred", **result)
+                        elif call.name == "select_form_field":
+                            args = call.args or {}
+                            result = workflow.select_field_to_fill(str(args.get("field_name", "")))
+                            form_store.log("field_selected", **result)
+                        elif call.name == "offer_appointment_dates":
+                            result = workflow.offer_dates(date_agent)
+                            form_store.log("appointment_dates_offered", **result)
                         elif call.name == "check_form_complete":
                             result = form_store.check_form_complete()
                         else:

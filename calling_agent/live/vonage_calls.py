@@ -9,9 +9,13 @@ from urllib.parse import urlencode, urlsplit
 import httpx
 import jwt
 
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
 
 def _application_jwt(application_id: str, private_key_path: str) -> str:
     key_path = Path(private_key_path).expanduser()
+    if not key_path.is_absolute():
+        key_path = PROJECT_ROOT / key_path
     if not key_path.is_file():
         raise ValueError(f"Vonage private key file was not found: {key_path}")
     now = int(time.time())

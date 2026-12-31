@@ -1,0 +1,1900 @@
+{
+  "cases": [
+    {
+      "name": "1000_k100",
+      "customers": 1000,
+      "capacity": 100,
+      "folder": "customer_holdout"
+    },
+    {
+      "name": "4000_k100",
+      "customers": 4000,
+      "capacity": 100,
+      "folder": "customer_holdout_4000"
+    },
+    {
+      "name": "4000_k400",
+      "customers": 4000,
+      "capacity": 400,
+      "folder": "customer_holdout_4000"
+    }
+  ],
+  "configs": [
+    {
+      "label": "No cache",
+      "method": "NONE",
+      "recall": false
+    },
+    {
+      "label": "FIFO",
+      "method": "FIFO",
+      "recall": false
+    },
+    {
+      "label": "FIFO+AR7",
+      "method": "FIFO",
+      "recall": true,
+      "horizon": 7,
+      "cadence": 7
+    },
+    {
+      "label": "FIFO+AR14",
+      "method": "FIFO",
+      "recall": true,
+      "horizon": 14,
+      "cadence": 14
+    },
+    {
+      "label": "LRU",
+      "method": "LRU",
+      "recall": false
+    },
+    {
+      "label": "LRU+AR7",
+      "method": "LRU",
+      "recall": true,
+      "horizon": 7,
+      "cadence": 7
+    },
+    {
+      "label": "LRU+AR14",
+      "method": "LRU",
+      "recall": true,
+      "horizon": 14,
+      "cadence": 14
+    },
+    {
+      "label": "LFU",
+      "method": "LFU",
+      "recall": false
+    },
+    {
+      "label": "LFU+AR7",
+      "method": "LFU",
+      "recall": true,
+      "horizon": 7,
+      "cadence": 7
+    },
+    {
+      "label": "LFU+AR14",
+      "method": "LFU",
+      "recall": true,
+      "horizon": 14,
+      "cadence": 14
+    }
+  ],
+  "repeats": 3,
+  "day_ms": 100.0,
+  "refresh_lead_ms": 250.0,
+  "start": "2025-07-28",
+  "end": "2025-09-01",
+  "results": {
+    "1000_k100:No cache": {
+      "case": {
+        "name": "1000_k100",
+        "customers": 1000,
+        "capacity": 100,
+        "folder": "customer_holdout"
+      },
+      "config": {
+        "label": "No cache",
+        "method": "NONE",
+        "recall": false
+      },
+      "requests": 629,
+      "repeats": 3,
+      "mean_hits": 0.0,
+      "mean_misses": 629.0,
+      "mean_hit_rate": 0.0,
+      "mean_background_cpu_ms": 0.0,
+      "mean_background_reads": 0.0,
+      "mean_foreground_reads": 629.0,
+      "mean_foreground_initialization_ms": 8.201433326272914,
+      "mean_worker_reset_roundtrip_ms": 0.0,
+      "mean_refreshes_built": 0.0,
+      "mean_swaps": 0.0,
+      "mean_late_ready_builds": 0.0,
+      "mean_calls_during_build": 0.0,
+      "mean_foreground_commit_ms": 1.811166274516533,
+      "caller": {
+        "mean_ms": 1.0216536131654397,
+        "p50_ms": 0.9791459500168761,
+        "p95_ms": 1.5736378845758738,
+        "p99_ms": 1.9545862947901098,
+        "max_ms": 4.619200558712085
+      },
+      "service": {
+        "mean_ms": 0.5414113935397047,
+        "p50_ms": 0.5027333390899003,
+        "p95_ms": 0.8810199952373902,
+        "p99_ms": 1.1441919859498746,
+        "max_ms": 4.038699980204304
+      },
+      "caller_mean_run_range_ms": [
+        1.0040360715740697,
+        1.0502219274351359
+      ],
+      "mean_background_startup_cpu_ms": 0.0,
+      "mean_swap_p95_ms": 0.0,
+      "max_logical_active_staging_slots": 0,
+      "background_stages_ms": {},
+      "mean_background_build_elapsed_ms": 0.0,
+      "caller_during_build": null
+    },
+    "1000_k100:FIFO": {
+      "case": {
+        "name": "1000_k100",
+        "customers": 1000,
+        "capacity": 100,
+        "folder": "customer_holdout"
+      },
+      "config": {
+        "label": "FIFO",
+        "method": "FIFO",
+        "recall": false
+      },
+      "requests": 629,
+      "repeats": 3,
+      "mean_hits": 164.0,
+      "mean_misses": 465.0,
+      "mean_hit_rate": 0.26073131955484896,
+      "mean_background_cpu_ms": 0.0,
+      "mean_background_reads": 0.0,
+      "mean_foreground_reads": 465.0,
+      "mean_foreground_initialization_ms": 53.61633334541693,
+      "mean_worker_reset_roundtrip_ms": 0.0,
+      "mean_refreshes_built": 0.0,
+      "mean_swaps": 0.0,
+      "mean_late_ready_builds": 0.0,
+      "mean_calls_during_build": 0.0,
+      "mean_foreground_commit_ms": 2.3626335314475,
+      "caller": {
+        "mean_ms": 0.9123580095964762,
+        "p50_ms": 0.8958492544479668,
+        "p95_ms": 1.5276531533648574,
+        "p99_ms": 2.0452658847595266,
+        "max_ms": 4.691761724340419
+      },
+      "service": {
+        "mean_ms": 0.4401329094020894,
+        "p50_ms": 0.4759666626341641,
+        "p95_ms": 0.9032733389176428,
+        "p99_ms": 1.2359426667292917,
+        "max_ms": 4.088733306465049
+      },
+      "caller_mean_run_range_ms": [
+        0.8753931673801844,
+        0.9617276329825527
+      ],
+      "mean_background_startup_cpu_ms": 0.0,
+      "mean_swap_p95_ms": 0.0,
+      "max_logical_active_staging_slots": 100,
+      "background_stages_ms": {},
+      "mean_background_build_elapsed_ms": 0.0,
+      "caller_during_build": null
+    },
+    "1000_k100:FIFO+AR7": {
+      "case": {
+        "name": "1000_k100",
+        "customers": 1000,
+        "capacity": 100,
+        "folder": "customer_holdout"
+      },
+      "config": {
+        "label": "FIFO+AR7",
+        "method": "FIFO",
+        "recall": true,
+        "horizon": 7,
+        "cadence": 7
+      },
+      "requests": 629,
+      "repeats": 3,
+      "mean_hits": 318.3333333333333,
+      "mean_misses": 310.6666666666667,
+      "mean_hit_rate": 0.5060943296237413,
+      "mean_background_cpu_ms": 182.29166666666666,
+      "mean_background_reads": 500.0,
+      "mean_foreground_reads": 310.6666666666667,
+      "mean_foreground_initialization_ms": 51.806566693509616,
+      "mean_worker_reset_roundtrip_ms": 808.932833354144,
+      "mean_refreshes_built": 5.0,
+      "mean_swaps": 5.0,
+      "mean_late_ready_builds": 0.0,
+      "mean_calls_during_build": 42.333333333333336,
+      "mean_foreground_commit_ms": 2.741132688242942,
+      "caller": {
+        "mean_ms": 0.8036528302074785,
+        "p50_ms": 0.7273470012781521,
+        "p95_ms": 1.5167395817115905,
+        "p99_ms": 2.377412271841123,
+        "max_ms": 8.72758108501633
+      },
+      "service": {
+        "mean_ms": 0.31106857412406375,
+        "p50_ms": 0.04680000711232424,
+        "p95_ms": 0.8623800007626415,
+        "p99_ms": 1.140398662537337,
+        "max_ms": 7.117999989228944
+      },
+      "caller_mean_run_range_ms": [
+        0.7873558035284719,
+        0.8315591322774858
+      ],
+      "mean_background_startup_cpu_ms": 187.5,
+      "mean_swap_p95_ms": 0.3949133524050315,
+      "max_logical_active_staging_slots": 200,
+      "background_stages_ms": {
+        "feature_maintenance_ms": 2.193566702771932,
+        "feature_snapshot_ms": 23.07426663658892,
+        "inference_ms": 16.285900007157277,
+        "heap_selection_ms": 1.323666636987279,
+        "staging_load_ms": 147.37083337968215,
+        "worker_wall_ms": 190.32143329968676,
+        "worker_cpu_ms": 177.08333333333334
+      },
+      "mean_background_build_elapsed_ms": 262.1831333769175,
+      "caller_during_build": {
+        "mean_ms": 1.287874654913594,
+        "p95_ms": 4.058156961885591
+      }
+    },
+    "1000_k100:FIFO+AR14": {
+      "case": {
+        "name": "1000_k100",
+        "customers": 1000,
+        "capacity": 100,
+        "folder": "customer_holdout"
+      },
+      "config": {
+        "label": "FIFO+AR14",
+        "method": "FIFO",
+        "recall": true,
+        "horizon": 14,
+        "cadence": 14
+      },
+      "requests": 629,
+      "repeats": 3,
+      "mean_hits": 231.33333333333334,
+      "mean_misses": 397.6666666666667,
+      "mean_hit_rate": 0.36777954425013243,
+      "mean_background_cpu_ms": 140.625,
+      "mean_background_reads": 300.0,
+      "mean_foreground_reads": 397.6666666666667,
+      "mean_foreground_initialization_ms": 52.48653329908848,
+      "mean_worker_reset_roundtrip_ms": 110.55709999830772,
+      "mean_refreshes_built": 3.0,
+      "mean_swaps": 3.0,
+      "mean_late_ready_builds": 0.0,
+      "mean_calls_during_build": 24.0,
+      "mean_foreground_commit_ms": 2.6528997890030346,
+      "caller": {
+        "mean_ms": 0.8728789428367946,
+        "p50_ms": 0.8400007306287686,
+        "p95_ms": 1.5572506274717552,
+        "p99_ms": 2.149088536389173,
+        "max_ms": 8.3410699153319
+      },
+      "service": {
+        "mean_ms": 0.38365060940437185,
+        "p50_ms": 0.4339000054945548,
+        "p95_ms": 0.9054199870054921,
+        "p99_ms": 1.2269373300174884,
+        "max_ms": 3.1339999986812472
+      },
+      "caller_mean_run_range_ms": [
+        0.8589543712389062,
+        0.888087264068176
+      ],
+      "mean_background_startup_cpu_ms": 109.375,
+      "mean_swap_p95_ms": 0.4119666836534937,
+      "max_logical_active_staging_slots": 200,
+      "background_stages_ms": {
+        "feature_maintenance_ms": 1.848933306367447,
+        "feature_snapshot_ms": 22.755700008322794,
+        "inference_ms": 10.109100005744645,
+        "heap_selection_ms": 0.87063330768918,
+        "staging_load_ms": 103.62599999643862,
+        "worker_wall_ms": 139.24683331667134,
+        "worker_cpu_ms": 135.41666666666666
+      },
+      "mean_background_build_elapsed_ms": 193.6407000369703,
+      "caller_during_build": {
+        "mean_ms": 1.4273448404410132,
+        "p95_ms": 4.710062258527613
+      }
+    },
+    "1000_k100:LRU": {
+      "case": {
+        "name": "1000_k100",
+        "customers": 1000,
+        "capacity": 100,
+        "folder": "customer_holdout"
+      },
+      "config": {
+        "label": "LRU",
+        "method": "LRU",
+        "recall": false
+      },
+      "requests": 629,
+      "repeats": 3,
+      "mean_hits": 166.0,
+      "mean_misses": 463.0,
+      "mean_hit_rate": 0.26391096979332274,
+      "mean_background_cpu_ms": 0.0,
+      "mean_background_reads": 0.0,
+      "mean_foreground_reads": 463.0,
+      "mean_foreground_initialization_ms": 50.03800000607347,
+      "mean_worker_reset_roundtrip_ms": 0.0,
+      "mean_refreshes_built": 0.0,
+      "mean_swaps": 0.0,
+      "mean_late_ready_builds": 0.0,
+      "mean_calls_during_build": 0.0,
+      "mean_foreground_commit_ms": 2.2249664179980755,
+      "caller": {
+        "mean_ms": 0.9270665438418343,
+        "p50_ms": 0.9123226821733018,
+        "p95_ms": 1.565260090865195,
+        "p99_ms": 2.082822677524143,
+        "max_ms": 3.913808051341524
+      },
+      "service": {
+        "mean_ms": 0.4373845787362058,
+        "p50_ms": 0.47496667442222434,
+        "p95_ms": 0.9022799980205795,
+        "p99_ms": 1.1996466728548216,
+        "max_ms": 2.736033328498403
+      },
+      "caller_mean_run_range_ms": [
+        0.8905522639319798,
+        0.9606891934129163
+      ],
+      "mean_background_startup_cpu_ms": 0.0,
+      "mean_swap_p95_ms": 0.0,
+      "max_logical_active_staging_slots": 100,
+      "background_stages_ms": {},
+      "mean_background_build_elapsed_ms": 0.0,
+      "caller_during_build": null
+    },
+    "1000_k100:LRU+AR7": {
+      "case": {
+        "name": "1000_k100",
+        "customers": 1000,
+        "capacity": 100,
+        "folder": "customer_holdout"
+      },
+      "config": {
+        "label": "LRU+AR7",
+        "method": "LRU",
+        "recall": true,
+        "horizon": 7,
+        "cadence": 7
+      },
+      "requests": 629,
+      "repeats": 3,
+      "mean_hits": 296.3333333333333,
+      "mean_misses": 332.6666666666667,
+      "mean_hit_rate": 0.47111817700052994,
+      "mean_background_cpu_ms": 187.5,
+      "mean_background_reads": 500.0,
+      "mean_foreground_reads": 332.6666666666667,
+      "mean_foreground_initialization_ms": 50.91113335220143,
+      "mean_worker_reset_roundtrip_ms": 110.7100666849874,
+      "mean_refreshes_built": 5.0,
+      "mean_swaps": 5.0,
+      "mean_late_ready_builds": 0.0,
+      "mean_calls_during_build": 42.666666666666664,
+      "mean_foreground_commit_ms": 2.4661329419662557,
+      "caller": {
+        "mean_ms": 0.818309090950363,
+        "p50_ms": 0.7627650629729033,
+        "p95_ms": 1.4743690922235453,
+        "p99_ms": 2.206148136562359,
+        "max_ms": 7.155288010835648
+      },
+      "service": {
+        "mean_ms": 0.3192641237263519,
+        "p50_ms": 0.34610001603141427,
+        "p95_ms": 0.838386663235724,
+        "p99_ms": 1.0842999978922316,
+        "max_ms": 2.734700004414966
+      },
+      "caller_mean_run_range_ms": [
+        0.8072150795830085,
+        0.8333033099378176
+      ],
+      "mean_background_startup_cpu_ms": 104.16666666666667,
+      "mean_swap_p95_ms": 0.3761466631355385,
+      "max_logical_active_staging_slots": 200,
+      "background_stages_ms": {
+        "feature_maintenance_ms": 2.225166691156725,
+        "feature_snapshot_ms": 33.115366648416966,
+        "inference_ms": 16.096133370107662,
+        "heap_selection_ms": 1.482633330548803,
+        "staging_load_ms": 137.2017000297395,
+        "worker_wall_ms": 190.1933333526055,
+        "worker_cpu_ms": 166.66666666666666
+      },
+      "mean_background_build_elapsed_ms": 264.8106000075738,
+      "caller_during_build": {
+        "mean_ms": 1.175167373811645,
+        "p95_ms": 4.1336002361883075
+      }
+    },
+    "1000_k100:LRU+AR14": {
+      "case": {
+        "name": "1000_k100",
+        "customers": 1000,
+        "capacity": 100,
+        "folder": "customer_holdout"
+      },
+      "config": {
+        "label": "LRU+AR14",
+        "method": "LRU",
+        "recall": true,
+        "horizon": 14,
+        "cadence": 14
+      },
+      "requests": 629,
+      "repeats": 3,
+      "mean_hits": 220.33333333333334,
+      "mean_misses": 408.6666666666667,
+      "mean_hit_rate": 0.3502914679385268,
+      "mean_background_cpu_ms": 135.41666666666666,
+      "mean_background_reads": 300.0,
+      "mean_foreground_reads": 408.6666666666667,
+      "mean_foreground_initialization_ms": 55.28676667017862,
+      "mean_worker_reset_roundtrip_ms": 113.17226665172105,
+      "mean_refreshes_built": 3.0,
+      "mean_swaps": 3.0,
+      "mean_late_ready_builds": 0.0,
+      "mean_calls_during_build": 23.666666666666668,
+      "mean_foreground_commit_ms": 2.3902670169870057,
+      "caller": {
+        "mean_ms": 0.8845735435948076,
+        "p50_ms": 0.8624384451347092,
+        "p95_ms": 1.5183187749547267,
+        "p99_ms": 1.9979002435381226,
+        "max_ms": 7.535111003865798
+      },
+      "service": {
+        "mean_ms": 0.39214069890149555,
+        "p50_ms": 0.44329998005802435,
+        "p95_ms": 0.9055600229961178,
+        "p99_ms": 1.1600160039961345,
+        "max_ms": 3.668666681429992
+      },
+      "caller_mean_run_range_ms": [
+        0.857631946300913,
+        0.9040855157591805
+      ],
+      "mean_background_startup_cpu_ms": 114.58333333333333,
+      "mean_swap_p95_ms": 0.3006133367307484,
+      "max_logical_active_staging_slots": 200,
+      "background_stages_ms": {
+        "feature_maintenance_ms": 2.147533329358945,
+        "feature_snapshot_ms": 13.926166672414789,
+        "inference_ms": 10.15826667814205,
+        "heap_selection_ms": 0.8117333248568078,
+        "staging_load_ms": 103.74879996137072,
+        "worker_wall_ms": 130.82780000210428,
+        "worker_cpu_ms": 125.0
+      },
+      "mean_background_build_elapsed_ms": 185.2530000420908,
+      "caller_during_build": {
+        "mean_ms": 1.387199063263437,
+        "p95_ms": 4.494262312073259
+      }
+    },
+    "1000_k100:LFU": {
+      "case": {
+        "name": "1000_k100",
+        "customers": 1000,
+        "capacity": 100,
+        "folder": "customer_holdout"
+      },
+      "config": {
+        "label": "LFU",
+        "method": "LFU",
+        "recall": false
+      },
+      "requests": 629,
+      "repeats": 3,
+      "mean_hits": 187.0,
+      "mean_misses": 442.0,
+      "mean_hit_rate": 0.2972972972972973,
+      "mean_background_cpu_ms": 0.0,
+      "mean_background_reads": 0.0,
+      "mean_foreground_reads": 442.0,
+      "mean_foreground_initialization_ms": 256.2551333103329,
+      "mean_worker_reset_roundtrip_ms": 0.0,
+      "mean_refreshes_built": 0.0,
+      "mean_swaps": 0.0,
+      "mean_late_ready_builds": 0.0,
+      "mean_calls_during_build": 0.0,
+      "mean_foreground_commit_ms": 2.3115999841441712,
+      "caller": {
+        "mean_ms": 0.912574077636807,
+        "p50_ms": 0.9093968158898255,
+        "p95_ms": 1.583102927543223,
+        "p99_ms": 1.9136352813802666,
+        "max_ms": 2.583962050266564
+      },
+      "service": {
+        "mean_ms": 0.42143057662007566,
+        "p50_ms": 0.4792000205876927,
+        "p95_ms": 0.8760466744812826,
+        "p99_ms": 1.1167986628909912,
+        "max_ms": 1.6709333091663818
+      },
+      "caller_mean_run_range_ms": [
+        0.8927950696998967,
+        0.9231718540427072
+      ],
+      "mean_background_startup_cpu_ms": 0.0,
+      "mean_swap_p95_ms": 0.0,
+      "max_logical_active_staging_slots": 100,
+      "background_stages_ms": {},
+      "mean_background_build_elapsed_ms": 0.0,
+      "caller_during_build": null
+    },
+    "1000_k100:LFU+AR7": {
+      "case": {
+        "name": "1000_k100",
+        "customers": 1000,
+        "capacity": 100,
+        "folder": "customer_holdout"
+      },
+      "config": {
+        "label": "LFU+AR7",
+        "method": "LFU",
+        "recall": true,
+        "horizon": 7,
+        "cadence": 7
+      },
+      "requests": 629,
+      "repeats": 3,
+      "mean_hits": 293.6666666666667,
+      "mean_misses": 335.3333333333333,
+      "mean_hit_rate": 0.46687864334923157,
+      "mean_background_cpu_ms": 208.33333333333334,
+      "mean_background_reads": 500.0,
+      "mean_foreground_reads": 335.3333333333333,
+      "mean_foreground_initialization_ms": 250.3160333338504,
+      "mean_worker_reset_roundtrip_ms": 128.40373332922658,
+      "mean_refreshes_built": 5.0,
+      "mean_swaps": 5.0,
+      "mean_late_ready_builds": 0.0,
+      "mean_calls_during_build": 45.0,
+      "mean_foreground_commit_ms": 2.641033691664537,
+      "caller": {
+        "mean_ms": 0.8344402926096474,
+        "p50_ms": 0.758921397694697,
+        "p95_ms": 1.509199260423581,
+        "p99_ms": 2.4723325436934895,
+        "max_ms": 8.780802852318933
+      },
+      "service": {
+        "mean_ms": 0.34511669328664274,
+        "p50_ms": 0.3693333128467202,
+        "p95_ms": 0.9204466749603551,
+        "p99_ms": 1.1947666830383248,
+        "max_ms": 1.7970000044442713
+      },
+      "caller_mean_run_range_ms": [
+        0.8105371777221431,
+        0.8762384307147293
+      ],
+      "mean_background_startup_cpu_ms": 119.79166666666667,
+      "mean_swap_p95_ms": 0.45282668046032387,
+      "max_logical_active_staging_slots": 200,
+      "background_stages_ms": {
+        "feature_maintenance_ms": 2.7559000300243497,
+        "feature_snapshot_ms": 24.952266617522884,
+        "inference_ms": 17.155300030329574,
+        "heap_selection_ms": 1.7171333505151172,
+        "staging_load_ms": 149.88653328812993,
+        "worker_wall_ms": 196.53363331841925,
+        "worker_cpu_ms": 197.91666666666666
+      },
+      "mean_background_build_elapsed_ms": 275.1298000609192,
+      "caller_during_build": {
+        "mean_ms": 1.2419995285543781,
+        "p95_ms": 3.7932733888737857
+      }
+    },
+    "1000_k100:LFU+AR14": {
+      "case": {
+        "name": "1000_k100",
+        "customers": 1000,
+        "capacity": 100,
+        "folder": "customer_holdout"
+      },
+      "config": {
+        "label": "LFU+AR14",
+        "method": "LFU",
+        "recall": true,
+        "horizon": 14,
+        "cadence": 14
+      },
+      "requests": 629,
+      "repeats": 3,
+      "mean_hits": 230.0,
+      "mean_misses": 399.0,
+      "mean_hit_rate": 0.36565977742448325,
+      "mean_background_cpu_ms": 140.625,
+      "mean_background_reads": 300.0,
+      "mean_foreground_reads": 399.0,
+      "mean_foreground_initialization_ms": 312.43463334006566,
+      "mean_worker_reset_roundtrip_ms": 159.5915666742561,
+      "mean_refreshes_built": 3.0,
+      "mean_swaps": 3.0,
+      "mean_late_ready_builds": 0.0,
+      "mean_calls_during_build": 24.0,
+      "mean_foreground_commit_ms": 2.593800309114158,
+      "caller": {
+        "mean_ms": 0.9343286496367469,
+        "p50_ms": 0.9207183999630312,
+        "p95_ms": 1.624832721427083,
+        "p99_ms": 2.3586019982273414,
+        "max_ms": 7.438924823266764
+      },
+      "service": {
+        "mean_ms": 0.4295745625633946,
+        "p50_ms": 0.4987666810241838,
+        "p95_ms": 0.9583333313154679,
+        "p99_ms": 1.2542520028849455,
+        "max_ms": 4.832733364310116
+      },
+      "caller_mean_run_range_ms": [
+        0.9086622971492051,
+        0.9757831350482692
+      ],
+      "mean_background_startup_cpu_ms": 156.25,
+      "mean_swap_p95_ms": 0.37886667996644974,
+      "max_logical_active_staging_slots": 200,
+      "background_stages_ms": {
+        "feature_maintenance_ms": 2.049566712230444,
+        "feature_snapshot_ms": 16.001466681094218,
+        "inference_ms": 10.710100003052503,
+        "heap_selection_ms": 0.9067666445237895,
+        "staging_load_ms": 120.41019997559488,
+        "worker_wall_ms": 150.11690000149733,
+        "worker_cpu_ms": 135.41666666666666
+      },
+      "mean_background_build_elapsed_ms": 210.69006666463488,
+      "caller_during_build": {
+        "mean_ms": 1.38634239894016,
+        "p95_ms": 4.137145318478967
+      }
+    },
+    "4000_k100:No cache": {
+      "case": {
+        "name": "4000_k100",
+        "customers": 4000,
+        "capacity": 100,
+        "folder": "customer_holdout_4000"
+      },
+      "config": {
+        "label": "No cache",
+        "method": "NONE",
+        "recall": false
+      },
+      "requests": 2601,
+      "repeats": 3,
+      "mean_hits": 0.0,
+      "mean_misses": 2601.0,
+      "mean_hit_rate": 0.0,
+      "mean_background_cpu_ms": 0.0,
+      "mean_background_reads": 0.0,
+      "mean_foreground_reads": 2601.0,
+      "mean_foreground_initialization_ms": 48.0473000012959,
+      "mean_worker_reset_roundtrip_ms": 0.0,
+      "mean_refreshes_built": 0.0,
+      "mean_swaps": 0.0,
+      "mean_late_ready_builds": 0.0,
+      "mean_calls_during_build": 0.0,
+      "mean_foreground_commit_ms": 8.836632478050888,
+      "caller": {
+        "mean_ms": 3.2335197770174133,
+        "p50_ms": 0.9604710891532401,
+        "p95_ms": 24.301754970413942,
+        "p99_ms": 31.116091859682154,
+        "max_ms": 33.62818186481794
+      },
+      "service": {
+        "mean_ms": 0.558003037148965,
+        "p50_ms": 0.49533334095031023,
+        "p95_ms": 1.0365333291701972,
+        "p99_ms": 1.5210999990813434,
+        "max_ms": 3.6933333224927387
+      },
+      "caller_mean_run_range_ms": [
+        0.8624519808439882,
+        7.956732294653098
+      ],
+      "mean_background_startup_cpu_ms": 0.0,
+      "mean_swap_p95_ms": 0.0,
+      "max_logical_active_staging_slots": 0,
+      "background_stages_ms": {},
+      "mean_background_build_elapsed_ms": 0.0,
+      "caller_during_build": null
+    },
+    "4000_k100:FIFO": {
+      "case": {
+        "name": "4000_k100",
+        "customers": 4000,
+        "capacity": 100,
+        "folder": "customer_holdout_4000"
+      },
+      "config": {
+        "label": "FIFO",
+        "method": "FIFO",
+        "recall": false
+      },
+      "requests": 2601,
+      "repeats": 3,
+      "mean_hits": 579.0,
+      "mean_misses": 2022.0,
+      "mean_hit_rate": 0.22260668973471742,
+      "mean_background_cpu_ms": 0.0,
+      "mean_background_reads": 0.0,
+      "mean_foreground_reads": 2022.0,
+      "mean_foreground_initialization_ms": 210.35119997880733,
+      "mean_worker_reset_roundtrip_ms": 0.0,
+      "mean_refreshes_built": 0.0,
+      "mean_swaps": 0.0,
+      "mean_late_ready_builds": 0.0,
+      "mean_calls_during_build": 0.0,
+      "mean_foreground_commit_ms": 9.189199171184251,
+      "caller": {
+        "mean_ms": 2.086010104057864,
+        "p50_ms": 0.9176409997356435,
+        "p95_ms": 11.258856684435159,
+        "p99_ms": 13.068482124557098,
+        "max_ms": 14.044261653907597
+      },
+      "service": {
+        "mean_ms": 0.45309223339953913,
+        "p50_ms": 0.4633999972914656,
+        "p95_ms": 0.9801333265689512,
+        "p99_ms": 1.3086333444031577,
+        "max_ms": 2.1181999860952296
+      },
+      "caller_mean_run_range_ms": [
+        0.7946307012082287,
+        4.6402443973900755
+      ],
+      "mean_background_startup_cpu_ms": 0.0,
+      "mean_swap_p95_ms": 0.0,
+      "max_logical_active_staging_slots": 100,
+      "background_stages_ms": {},
+      "mean_background_build_elapsed_ms": 0.0,
+      "caller_during_build": null
+    },
+    "4000_k100:FIFO+AR7": {
+      "case": {
+        "name": "4000_k100",
+        "customers": 4000,
+        "capacity": 100,
+        "folder": "customer_holdout_4000"
+      },
+      "config": {
+        "label": "FIFO+AR7",
+        "method": "FIFO",
+        "recall": true,
+        "horizon": 7,
+        "cadence": 7
+      },
+      "requests": 2601,
+      "repeats": 3,
+      "mean_hits": 615.3333333333334,
+      "mean_misses": 1985.6666666666667,
+      "mean_hit_rate": 0.2365756760220428,
+      "mean_background_cpu_ms": 552.0833333333334,
+      "mean_background_reads": 500.0,
+      "mean_foreground_reads": 1985.6666666666667,
+      "mean_foreground_initialization_ms": 201.5982333299083,
+      "mean_worker_reset_roundtrip_ms": 1318.9685999726255,
+      "mean_refreshes_built": 5.0,
+      "mean_swaps": 5.0,
+      "mean_late_ready_builds": 0.0,
+      "mean_calls_during_build": 467.0,
+      "mean_foreground_commit_ms": 9.947867811812708,
+      "caller": {
+        "mean_ms": 1.2665004783281828,
+        "p50_ms": 0.8619500634570917,
+        "p95_ms": 2.1812336441750326,
+        "p99_ms": 16.00368708992998,
+        "max_ms": 29.093214368913323
+      },
+      "service": {
+        "mean_ms": 0.4513057027674288,
+        "p50_ms": 0.45900000259280205,
+        "p95_ms": 0.9176000021398067,
+        "p99_ms": 1.2410666483143966,
+        "max_ms": 18.486366665456444
+      },
+      "caller_mean_run_range_ms": [
+        1.0594576579534372,
+        1.6638066685473514
+      ],
+      "mean_background_startup_cpu_ms": 1307.2916666666667,
+      "mean_swap_p95_ms": 0.39693333286171156,
+      "max_logical_active_staging_slots": 200,
+      "background_stages_ms": {
+        "feature_maintenance_ms": 11.2316666636616,
+        "feature_snapshot_ms": 201.5606999824134,
+        "inference_ms": 84.79046662493299,
+        "heap_selection_ms": 7.859933306463063,
+        "staging_load_ms": 243.8145000099515,
+        "worker_wall_ms": 549.3403666187078,
+        "worker_cpu_ms": 515.625
+      },
+      "mean_background_build_elapsed_ms": 693.0968666565605,
+      "caller_during_build": {
+        "mean_ms": 2.2766726328974567,
+        "p95_ms": 14.652810587237276
+      }
+    },
+    "4000_k100:FIFO+AR14": {
+      "case": {
+        "name": "4000_k100",
+        "customers": 4000,
+        "capacity": 100,
+        "folder": "customer_holdout_4000"
+      },
+      "config": {
+        "label": "FIFO+AR14",
+        "method": "FIFO",
+        "recall": true,
+        "horizon": 14,
+        "cadence": 14
+      },
+      "requests": 2601,
+      "repeats": 3,
+      "mean_hits": 597.6666666666666,
+      "mean_misses": 2003.3333333333333,
+      "mean_hit_rate": 0.22978341663462767,
+      "mean_background_cpu_ms": 364.5833333333333,
+      "mean_background_reads": 300.0,
+      "mean_foreground_reads": 2003.3333333333333,
+      "mean_foreground_initialization_ms": 189.14620000092933,
+      "mean_worker_reset_roundtrip_ms": 981.6449000112092,
+      "mean_refreshes_built": 3.0,
+      "mean_swaps": 3.0,
+      "mean_late_ready_builds": 0.0,
+      "mean_calls_during_build": 196.66666666666666,
+      "mean_foreground_commit_ms": 10.237432181990394,
+      "caller": {
+        "mean_ms": 1.0373380352227002,
+        "p50_ms": 0.8626201888546348,
+        "p95_ms": 1.9064613928397496,
+        "p99_ms": 5.2530752727761865,
+        "max_ms": 25.90529345131169
+      },
+      "service": {
+        "mean_ms": 0.44940146123613256,
+        "p50_ms": 0.4493000063424309,
+        "p95_ms": 0.9911666857078671,
+        "p99_ms": 1.445366651751101,
+        "max_ms": 11.882266669999808
+      },
+      "caller_mean_run_range_ms": [
+        0.9301839954175358,
+        1.2513790361981398
+      ],
+      "mean_background_startup_cpu_ms": 947.9166666666666,
+      "mean_swap_p95_ms": 0.5219100023775051,
+      "max_logical_active_staging_slots": 200,
+      "background_stages_ms": {
+        "feature_maintenance_ms": 9.655133336006353,
+        "feature_snapshot_ms": 108.3265333242404,
+        "inference_ms": 49.806999993355326,
+        "heap_selection_ms": 4.878300009295344,
+        "staging_load_ms": 166.60319998239478,
+        "worker_wall_ms": 339.3214666284621,
+        "worker_cpu_ms": 338.5416666666667
+      },
+      "mean_background_build_elapsed_ms": 437.2110666784768,
+      "caller_during_build": {
+        "mean_ms": 2.0436243404604757,
+        "p95_ms": 9.632452896524532
+      }
+    },
+    "4000_k100:LRU": {
+      "case": {
+        "name": "4000_k100",
+        "customers": 4000,
+        "capacity": 100,
+        "folder": "customer_holdout_4000"
+      },
+      "config": {
+        "label": "LRU",
+        "method": "LRU",
+        "recall": false
+      },
+      "requests": 2601,
+      "repeats": 3,
+      "mean_hits": 578.0,
+      "mean_misses": 2023.0,
+      "mean_hit_rate": 0.2222222222222222,
+      "mean_background_cpu_ms": 0.0,
+      "mean_background_reads": 0.0,
+      "mean_foreground_reads": 2023.0,
+      "mean_foreground_initialization_ms": 197.73666665423661,
+      "mean_worker_reset_roundtrip_ms": 0.0,
+      "mean_refreshes_built": 0.0,
+      "mean_swaps": 0.0,
+      "mean_late_ready_builds": 0.0,
+      "mean_calls_during_build": 0.0,
+      "mean_foreground_commit_ms": 8.94466700265184,
+      "caller": {
+        "mean_ms": 0.9197039788023856,
+        "p50_ms": 0.8795699686743319,
+        "p95_ms": 1.7262142500840127,
+        "p99_ms": 2.5515206701432667,
+        "max_ms": 5.669022464038183
+      },
+      "service": {
+        "mean_ms": 0.4493852745755689,
+        "p50_ms": 0.4499666780854265,
+        "p95_ms": 0.9963999812801679,
+        "p99_ms": 1.4255666562045615,
+        "max_ms": 4.08493335514019
+      },
+      "caller_mean_run_range_ms": [
+        0.8962195897136516,
+        0.9386759235780372
+      ],
+      "mean_background_startup_cpu_ms": 0.0,
+      "mean_swap_p95_ms": 0.0,
+      "max_logical_active_staging_slots": 100,
+      "background_stages_ms": {},
+      "mean_background_build_elapsed_ms": 0.0,
+      "caller_during_build": null
+    },
+    "4000_k100:LRU+AR7": {
+      "case": {
+        "name": "4000_k100",
+        "customers": 4000,
+        "capacity": 100,
+        "folder": "customer_holdout_4000"
+      },
+      "config": {
+        "label": "LRU+AR7",
+        "method": "LRU",
+        "recall": true,
+        "horizon": 7,
+        "cadence": 7
+      },
+      "requests": 2601,
+      "repeats": 3,
+      "mean_hits": 609.6666666666666,
+      "mean_misses": 1991.3333333333333,
+      "mean_hit_rate": 0.23439702678457006,
+      "mean_background_cpu_ms": 552.0833333333334,
+      "mean_background_reads": 500.0,
+      "mean_foreground_reads": 1991.3333333333333,
+      "mean_foreground_initialization_ms": 195.59310000234595,
+      "mean_worker_reset_roundtrip_ms": 904.886833333876,
+      "mean_refreshes_built": 5.0,
+      "mean_swaps": 5.0,
+      "mean_late_ready_builds": 0.0,
+      "mean_calls_during_build": 486.6666666666667,
+      "mean_foreground_commit_ms": 9.885866369586438,
+      "caller": {
+        "mean_ms": 1.2613754430523791,
+        "p50_ms": 0.8684592709566156,
+        "p95_ms": 2.172115685728689,
+        "p99_ms": 14.702891174238175,
+        "max_ms": 29.847771860659122
+      },
+      "service": {
+        "mean_ms": 0.4596415740108029,
+        "p50_ms": 0.46146666863933206,
+        "p95_ms": 0.956233338608096,
+        "p99_ms": 1.2874999859680731,
+        "max_ms": 14.459033322054893
+      },
+      "caller_mean_run_range_ms": [
+        1.2232014819288963,
+        1.2804675203315148
+      ],
+      "mean_background_startup_cpu_ms": 859.375,
+      "mean_swap_p95_ms": 0.5897399969398975,
+      "max_logical_active_staging_slots": 200,
+      "background_stages_ms": {
+        "feature_maintenance_ms": 11.665400040025512,
+        "feature_snapshot_ms": 155.7359999860637,
+        "inference_ms": 83.11926662766685,
+        "heap_selection_ms": 7.915633361941825,
+        "staging_load_ms": 279.2359999730252,
+        "worker_wall_ms": 537.763933360111,
+        "worker_cpu_ms": 531.25
+      },
+      "mean_background_build_elapsed_ms": 688.4124000207521,
+      "caller_during_build": {
+        "mean_ms": 2.390778759936213,
+        "p95_ms": 14.435013155646923
+      }
+    },
+    "4000_k100:LRU+AR14": {
+      "case": {
+        "name": "4000_k100",
+        "customers": 4000,
+        "capacity": 100,
+        "folder": "customer_holdout_4000"
+      },
+      "config": {
+        "label": "LRU+AR14",
+        "method": "LRU",
+        "recall": true,
+        "horizon": 14,
+        "cadence": 14
+      },
+      "requests": 2601,
+      "repeats": 3,
+      "mean_hits": 596.6666666666666,
+      "mean_misses": 2004.3333333333333,
+      "mean_hit_rate": 0.22939894912213252,
+      "mean_background_cpu_ms": 307.2916666666667,
+      "mean_background_reads": 300.0,
+      "mean_foreground_reads": 2004.3333333333333,
+      "mean_foreground_initialization_ms": 201.10146668351567,
+      "mean_worker_reset_roundtrip_ms": 869.8581666685641,
+      "mean_refreshes_built": 3.0,
+      "mean_swaps": 3.0,
+      "mean_late_ready_builds": 0.0,
+      "mean_calls_during_build": 175.66666666666666,
+      "mean_foreground_commit_ms": 8.374832725773254,
+      "caller": {
+        "mean_ms": 1.026714883500219,
+        "p50_ms": 0.8241513084309796,
+        "p95_ms": 1.640072693893065,
+        "p99_ms": 8.890407586780688,
+        "max_ms": 24.52901896322146
+      },
+      "service": {
+        "mean_ms": 0.40271996669682525,
+        "p50_ms": 0.4189666748667757,
+        "p95_ms": 0.8143333252519369,
+        "p99_ms": 1.1261999801111717,
+        "max_ms": 15.184233353162805
+      },
+      "caller_mean_run_range_ms": [
+        0.966439404033779,
+        1.121856859086317
+      ],
+      "mean_background_startup_cpu_ms": 864.5833333333334,
+      "mean_swap_p95_ms": 0.49361666121209663,
+      "max_logical_active_staging_slots": 200,
+      "background_stages_ms": {
+        "feature_maintenance_ms": 9.845800057519227,
+        "feature_snapshot_ms": 115.46080000698566,
+        "inference_ms": 45.141966664232314,
+        "heap_selection_ms": 4.693566646892577,
+        "staging_load_ms": 129.59196662995964,
+        "worker_wall_ms": 304.78030000813305,
+        "worker_cpu_ms": 302.0833333333333
+      },
+      "mean_background_build_elapsed_ms": 388.90506672517705,
+      "caller_during_build": {
+        "mean_ms": 2.4517829549203936,
+        "p95_ms": 12.609470387299853
+      }
+    },
+    "4000_k100:LFU": {
+      "case": {
+        "name": "4000_k100",
+        "customers": 4000,
+        "capacity": 100,
+        "folder": "customer_holdout_4000"
+      },
+      "config": {
+        "label": "LFU",
+        "method": "LFU",
+        "recall": false
+      },
+      "requests": 2601,
+      "repeats": 3,
+      "mean_hits": 617.0,
+      "mean_misses": 1984.0,
+      "mean_hit_rate": 0.2372164552095348,
+      "mean_background_cpu_ms": 0.0,
+      "mean_background_reads": 0.0,
+      "mean_foreground_reads": 1984.0,
+      "mean_foreground_initialization_ms": 1424.7724000015296,
+      "mean_worker_reset_roundtrip_ms": 0.0,
+      "mean_refreshes_built": 0.0,
+      "mean_swaps": 0.0,
+      "mean_late_ready_builds": 0.0,
+      "mean_calls_during_build": 0.0,
+      "mean_foreground_commit_ms": 8.310098783113062,
+      "caller": {
+        "mean_ms": 0.8468170098871003,
+        "p50_ms": 0.8327484441300234,
+        "p95_ms": 1.5228985575959086,
+        "p99_ms": 1.989876521596064,
+        "max_ms": 2.7372910796354213
+      },
+      "service": {
+        "mean_ms": 0.39552592596289343,
+        "p50_ms": 0.42066666840886074,
+        "p95_ms": 0.8196666603907943,
+        "p99_ms": 1.0942999894420307,
+        "max_ms": 1.73700003263851
+      },
+      "caller_mean_run_range_ms": [
+        0.8214008917640687,
+        0.8793793925628788
+      ],
+      "mean_background_startup_cpu_ms": 0.0,
+      "mean_swap_p95_ms": 0.0,
+      "max_logical_active_staging_slots": 100,
+      "background_stages_ms": {},
+      "mean_background_build_elapsed_ms": 0.0,
+      "caller_during_build": null
+    },
+    "4000_k100:LFU+AR7": {
+      "case": {
+        "name": "4000_k100",
+        "customers": 4000,
+        "capacity": 100,
+        "folder": "customer_holdout_4000"
+      },
+      "config": {
+        "label": "LFU+AR7",
+        "method": "LFU",
+        "recall": true,
+        "horizon": 7,
+        "cadence": 7
+      },
+      "requests": 2601,
+      "repeats": 3,
+      "mean_hits": 612.6666666666666,
+      "mean_misses": 1988.3333333333333,
+      "mean_hit_rate": 0.2355504293220556,
+      "mean_background_cpu_ms": 546.875,
+      "mean_background_reads": 500.0,
+      "mean_foreground_reads": 1988.3333333333333,
+      "mean_foreground_initialization_ms": 1664.1854000239011,
+      "mean_worker_reset_roundtrip_ms": 847.865200000039,
+      "mean_refreshes_built": 5.0,
+      "mean_swaps": 5.0,
+      "mean_late_ready_builds": 0.0,
+      "mean_calls_during_build": 462.6666666666667,
+      "mean_foreground_commit_ms": 9.363234043121338,
+      "caller": {
+        "mean_ms": 1.2733150664014559,
+        "p50_ms": 0.8773114920283357,
+        "p95_ms": 2.2062543236340084,
+        "p99_ms": 14.598189406873038,
+        "max_ms": 28.6915084385934
+      },
+      "service": {
+        "mean_ms": 0.46671266200809364,
+        "p50_ms": 0.4756999939369659,
+        "p95_ms": 0.9399666644943258,
+        "p99_ms": 1.332033328556766,
+        "max_ms": 26.58189998085921
+      },
+      "caller_mean_run_range_ms": [
+        1.1662607557369093,
+        1.4014544850949346
+      ],
+      "mean_background_startup_cpu_ms": 838.5416666666666,
+      "mean_swap_p95_ms": 0.5297133194593092,
+      "max_logical_active_staging_slots": 200,
+      "background_stages_ms": {
+        "feature_maintenance_ms": 10.706966607055316,
+        "feature_snapshot_ms": 155.8775333687663,
+        "inference_ms": 81.43056672997773,
+        "heap_selection_ms": 7.899299962446094,
+        "staging_load_ms": 279.30429998862866,
+        "worker_wall_ms": 535.317366651725,
+        "worker_cpu_ms": 526.0416666666666
+      },
+      "mean_background_build_elapsed_ms": 679.5135333086364,
+      "caller_during_build": {
+        "mean_ms": 2.0551195649637917,
+        "p95_ms": 11.64414434751962
+      }
+    },
+    "4000_k100:LFU+AR14": {
+      "case": {
+        "name": "4000_k100",
+        "customers": 4000,
+        "capacity": 100,
+        "folder": "customer_holdout_4000"
+      },
+      "config": {
+        "label": "LFU+AR14",
+        "method": "LFU",
+        "recall": true,
+        "horizon": 14,
+        "cadence": 14
+      },
+      "requests": 2601,
+      "repeats": 3,
+      "mean_hits": 606.6666666666666,
+      "mean_misses": 1994.3333333333333,
+      "mean_hit_rate": 0.23324362424708445,
+      "mean_background_cpu_ms": 333.3333333333333,
+      "mean_background_reads": 300.0,
+      "mean_foreground_reads": 1994.3333333333333,
+      "mean_foreground_initialization_ms": 1671.4060333130572,
+      "mean_worker_reset_roundtrip_ms": 976.6835999907926,
+      "mean_refreshes_built": 3.0,
+      "mean_swaps": 3.0,
+      "mean_late_ready_builds": 0.0,
+      "mean_calls_during_build": 194.33333333333334,
+      "mean_foreground_commit_ms": 9.445432864595205,
+      "caller": {
+        "mean_ms": 1.123186550461191,
+        "p50_ms": 0.8421018719673157,
+        "p95_ms": 1.782123523298651,
+        "p99_ms": 10.857271399193754,
+        "max_ms": 34.128905836647995
+      },
+      "service": {
+        "mean_ms": 0.45211787769905376,
+        "p50_ms": 0.4523666575551033,
+        "p95_ms": 0.9663000043171147,
+        "p99_ms": 1.305733322321127,
+        "max_ms": 21.146633313037455
+      },
+      "caller_mean_run_range_ms": [
+        1.0070858735581147,
+        1.3296252656520353
+      ],
+      "mean_background_startup_cpu_ms": 937.5,
+      "mean_swap_p95_ms": 0.44013331838262576,
+      "max_logical_active_staging_slots": 200,
+      "background_stages_ms": {
+        "feature_maintenance_ms": 11.41413334213818,
+        "feature_snapshot_ms": 97.36200001013155,
+        "inference_ms": 50.082099934419,
+        "heap_selection_ms": 4.840633346854399,
+        "staging_load_ms": 170.19873327808455,
+        "worker_wall_ms": 333.94846667457995,
+        "worker_cpu_ms": 322.9166666666667
+      },
+      "mean_background_build_elapsed_ms": 442.68650000837323,
+      "caller_during_build": {
+        "mean_ms": 3.145163001907747,
+        "p95_ms": 19.237271145296592
+      }
+    },
+    "4000_k400:No cache": {
+      "case": {
+        "name": "4000_k400",
+        "customers": 4000,
+        "capacity": 400,
+        "folder": "customer_holdout_4000"
+      },
+      "config": {
+        "label": "No cache",
+        "method": "NONE",
+        "recall": false
+      },
+      "requests": 2601,
+      "repeats": 3,
+      "mean_hits": 0.0,
+      "mean_misses": 2601.0,
+      "mean_hit_rate": 0.0,
+      "mean_background_cpu_ms": 0.0,
+      "mean_background_reads": 0.0,
+      "mean_foreground_reads": 2601.0,
+      "mean_foreground_initialization_ms": 64.69099997775629,
+      "mean_worker_reset_roundtrip_ms": 0.0,
+      "mean_refreshes_built": 0.0,
+      "mean_swaps": 0.0,
+      "mean_late_ready_builds": 0.0,
+      "mean_calls_during_build": 0.0,
+      "mean_foreground_commit_ms": 8.590200120427957,
+      "caller": {
+        "mean_ms": 9.697353173800492,
+        "p50_ms": 0.9897123284948369,
+        "p95_ms": 43.55827967325846,
+        "p99_ms": 47.38802668483307,
+        "max_ms": 50.309007560523845
+      },
+      "service": {
+        "mean_ms": 0.538577201051009,
+        "p50_ms": 0.47583332828556496,
+        "p95_ms": 1.0120666508252423,
+        "p99_ms": 1.4287999753529828,
+        "max_ms": 7.278366654645652
+      },
+      "caller_mean_run_range_ms": [
+        0.9482212851460635,
+        23.666667201714173
+      ],
+      "mean_background_startup_cpu_ms": 0.0,
+      "mean_swap_p95_ms": 0.0,
+      "max_logical_active_staging_slots": 0,
+      "background_stages_ms": {},
+      "mean_background_build_elapsed_ms": 0.0,
+      "caller_during_build": null
+    },
+    "4000_k400:FIFO": {
+      "case": {
+        "name": "4000_k400",
+        "customers": 4000,
+        "capacity": 400,
+        "folder": "customer_holdout_4000"
+      },
+      "config": {
+        "label": "FIFO",
+        "method": "FIFO",
+        "recall": false
+      },
+      "requests": 2601,
+      "repeats": 3,
+      "mean_hits": 690.0,
+      "mean_misses": 1911.0,
+      "mean_hit_rate": 0.26528258362168394,
+      "mean_background_cpu_ms": 0.0,
+      "mean_background_reads": 0.0,
+      "mean_foreground_reads": 1911.0,
+      "mean_foreground_initialization_ms": 355.27866665506735,
+      "mean_worker_reset_roundtrip_ms": 0.0,
+      "mean_refreshes_built": 0.0,
+      "mean_swaps": 0.0,
+      "mean_late_ready_builds": 0.0,
+      "mean_calls_during_build": 0.0,
+      "mean_foreground_commit_ms": 9.113766485825181,
+      "caller": {
+        "mean_ms": 1.118367574848514,
+        "p50_ms": 0.8280888432636857,
+        "p95_ms": 2.634255428953717,
+        "p99_ms": 8.725019094223777,
+        "max_ms": 16.65618784803276
+      },
+      "service": {
+        "mean_ms": 0.41565438926455783,
+        "p50_ms": 0.41509999815995496,
+        "p95_ms": 0.9509999848281344,
+        "p99_ms": 1.4226333393404882,
+        "max_ms": 11.409899995972713
+      },
+      "caller_mean_run_range_ms": [
+        0.8743279268470998,
+        1.4976775471510646
+      ],
+      "mean_background_startup_cpu_ms": 0.0,
+      "mean_swap_p95_ms": 0.0,
+      "max_logical_active_staging_slots": 400,
+      "background_stages_ms": {},
+      "mean_background_build_elapsed_ms": 0.0,
+      "caller_during_build": null
+    },
+    "4000_k400:FIFO+AR7": {
+      "case": {
+        "name": "4000_k400",
+        "customers": 4000,
+        "capacity": 400,
+        "folder": "customer_holdout_4000"
+      },
+      "config": {
+        "label": "FIFO+AR7",
+        "method": "FIFO",
+        "recall": true,
+        "horizon": 7,
+        "cadence": 7
+      },
+      "requests": 2601,
+      "repeats": 3,
+      "mean_hits": 1242.6666666666667,
+      "mean_misses": 1358.3333333333333,
+      "mean_hit_rate": 0.4777649621940279,
+      "mean_background_cpu_ms": 1109.375,
+      "mean_background_reads": 2000.0,
+      "mean_foreground_reads": 1358.3333333333333,
+      "mean_foreground_initialization_ms": 307.22896665489924,
+      "mean_worker_reset_roundtrip_ms": 910.189333333013,
+      "mean_refreshes_built": 5.0,
+      "mean_swaps": 5.0,
+      "mean_late_ready_builds": 4.0,
+      "mean_calls_during_build": 1111.3333333333333,
+      "mean_foreground_commit_ms": 9.945532015990466,
+      "caller": {
+        "mean_ms": 2.3845716406034807,
+        "p50_ms": 0.7554251739444832,
+        "p95_ms": 12.31835464326044,
+        "p99_ms": 41.71949308753634,
+        "max_ms": 62.375654796293624
+      },
+      "service": {
+        "mean_ms": 0.3485274640714966,
+        "p50_ms": 0.31760001244644326,
+        "p95_ms": 0.8869333541952074,
+        "p99_ms": 1.2337333367516596,
+        "max_ms": 38.85896666906774
+      },
+      "caller_mean_run_range_ms": [
+        2.117799425858221,
+        2.5536131869683953
+      ],
+      "mean_background_startup_cpu_ms": 875.0,
+      "mean_swap_p95_ms": 1.251346660622706,
+      "max_logical_active_staging_slots": 800,
+      "background_stages_ms": {
+        "feature_maintenance_ms": 10.873466671910137,
+        "feature_snapshot_ms": 150.94126667827368,
+        "inference_ms": 78.01493334894379,
+        "heap_selection_ms": 10.268666665069759,
+        "staging_load_ms": 870.8421666718399,
+        "worker_wall_ms": 1121.0332667105831,
+        "worker_cpu_ms": 1057.2916666666667
+      },
+      "mean_background_build_elapsed_ms": 1591.9767666103628,
+      "caller_during_build": {
+        "mean_ms": 4.2879313531082355,
+        "p95_ms": 30.919758381787677
+      }
+    },
+    "4000_k400:FIFO+AR14": {
+      "case": {
+        "name": "4000_k400",
+        "customers": 4000,
+        "capacity": 400,
+        "folder": "customer_holdout_4000"
+      },
+      "config": {
+        "label": "FIFO+AR14",
+        "method": "FIFO",
+        "recall": true,
+        "horizon": 14,
+        "cadence": 14
+      },
+      "requests": 2601,
+      "repeats": 3,
+      "mean_hits": 923.3333333333334,
+      "mean_misses": 1677.6666666666667,
+      "mean_hit_rate": 0.35499166987056263,
+      "mean_background_cpu_ms": 708.3333333333334,
+      "mean_background_reads": 1200.0,
+      "mean_foreground_reads": 1677.6666666666667,
+      "mean_foreground_initialization_ms": 303.0951666490485,
+      "mean_worker_reset_roundtrip_ms": 859.84733334044,
+      "mean_refreshes_built": 3.0,
+      "mean_swaps": 3.0,
+      "mean_late_ready_builds": 2.0,
+      "mean_calls_during_build": 486.6666666666667,
+      "mean_foreground_commit_ms": 9.421899546092996,
+      "caller": {
+        "mean_ms": 2.071387812626939,
+        "p50_ms": 0.7867598906159401,
+        "p95_ms": 1.9092971536641319,
+        "p99_ms": 50.70970240437115,
+        "max_ms": 73.96134031781305
+      },
+      "service": {
+        "mean_ms": 0.3645682044221153,
+        "p50_ms": 0.37919999643539387,
+        "p95_ms": 0.8537666484092673,
+        "p99_ms": 1.1723333154805005,
+        "max_ms": 28.481466656861205
+      },
+      "caller_mean_run_range_ms": [
+        1.9846187390611565,
+        2.157263488859484
+      ],
+      "mean_background_startup_cpu_ms": 833.3333333333334,
+      "mean_swap_p95_ms": 1.112550002289936,
+      "max_logical_active_staging_slots": 800,
+      "background_stages_ms": {
+        "feature_maintenance_ms": 9.179533323428283,
+        "feature_snapshot_ms": 94.59063329268247,
+        "inference_ms": 45.97990001396587,
+        "heap_selection_ms": 6.300166637326281,
+        "staging_load_ms": 538.607166633786,
+        "worker_wall_ms": 694.7087332955562,
+        "worker_cpu_ms": 666.6666666666666
+      },
+      "mean_background_build_elapsed_ms": 1055.2030000059556,
+      "caller_during_build": {
+        "mean_ms": 7.1279134720408726,
+        "p95_ms": 52.68358167668338
+      }
+    },
+    "4000_k400:LRU": {
+      "case": {
+        "name": "4000_k400",
+        "customers": 4000,
+        "capacity": 400,
+        "folder": "customer_holdout_4000"
+      },
+      "config": {
+        "label": "LRU",
+        "method": "LRU",
+        "recall": false
+      },
+      "requests": 2601,
+      "repeats": 3,
+      "mean_hits": 699.0,
+      "mean_misses": 1902.0,
+      "mean_hit_rate": 0.2687427912341407,
+      "mean_background_cpu_ms": 0.0,
+      "mean_background_reads": 0.0,
+      "mean_foreground_reads": 1902.0,
+      "mean_foreground_initialization_ms": 313.1304000271484,
+      "mean_worker_reset_roundtrip_ms": 0.0,
+      "mean_refreshes_built": 0.0,
+      "mean_swaps": 0.0,
+      "mean_late_ready_builds": 0.0,
+      "mean_calls_during_build": 0.0,
+      "mean_foreground_commit_ms": 7.715933199506253,
+      "caller": {
+        "mean_ms": 0.7997972688249891,
+        "p50_ms": 0.7766237443623444,
+        "p95_ms": 1.4765861560590565,
+        "p99_ms": 1.8971227497483294,
+        "max_ms": 2.8476445974471667
+      },
+      "service": {
+        "mean_ms": 0.35304914790150876,
+        "p50_ms": 0.3785333246923983,
+        "p95_ms": 0.7466666672068337,
+        "p99_ms": 1.0124333202838898,
+        "max_ms": 1.9699666881933808
+      },
+      "caller_mean_run_range_ms": [
+        0.7905560995977385,
+        0.8052006606322307
+      ],
+      "mean_background_startup_cpu_ms": 0.0,
+      "mean_swap_p95_ms": 0.0,
+      "max_logical_active_staging_slots": 400,
+      "background_stages_ms": {},
+      "mean_background_build_elapsed_ms": 0.0,
+      "caller_during_build": null
+    },
+    "4000_k400:LRU+AR7": {
+      "case": {
+        "name": "4000_k400",
+        "customers": 4000,
+        "capacity": 400,
+        "folder": "customer_holdout_4000"
+      },
+      "config": {
+        "label": "LRU+AR7",
+        "method": "LRU",
+        "recall": true,
+        "horizon": 7,
+        "cadence": 7
+      },
+      "requests": 2601,
+      "repeats": 3,
+      "mean_hits": 1191.6666666666667,
+      "mean_misses": 1409.3333333333333,
+      "mean_hit_rate": 0.45815711905677303,
+      "mean_background_cpu_ms": 1171.875,
+      "mean_background_reads": 2000.0,
+      "mean_foreground_reads": 1409.3333333333333,
+      "mean_foreground_initialization_ms": 285.9089666550669,
+      "mean_worker_reset_roundtrip_ms": 870.5022666448107,
+      "mean_refreshes_built": 5.0,
+      "mean_swaps": 5.0,
+      "mean_late_ready_builds": 4.0,
+      "mean_calls_during_build": 1155.0,
+      "mean_foreground_commit_ms": 10.525567398872226,
+      "caller": {
+        "mean_ms": 2.6193070862024275,
+        "p50_ms": 0.7941305714969834,
+        "p95_ms": 13.820121452833215,
+        "p99_ms": 46.11343135669207,
+        "max_ms": 67.86078575532883
+      },
+      "service": {
+        "mean_ms": 0.4147392540517132,
+        "p50_ms": 0.355166654723386,
+        "p95_ms": 1.0152333222019176,
+        "p99_ms": 1.4556000047984223,
+        "max_ms": 62.052066690133266
+      },
+      "caller_mean_run_range_ms": [
+        2.0033305673618322,
+        3.067893038788665
+      ],
+      "mean_background_startup_cpu_ms": 859.375,
+      "mean_swap_p95_ms": 1.4916266547515988,
+      "max_logical_active_staging_slots": 800,
+      "background_stages_ms": {
+        "feature_maintenance_ms": 11.8893999994422,
+        "feature_snapshot_ms": 176.0859333250361,
+        "inference_ms": 83.20370000243808,
+        "heap_selection_ms": 10.893466668979576,
+        "staging_load_ms": 909.1279333806597,
+        "worker_wall_ms": 1191.3033000503976,
+        "worker_cpu_ms": 1130.2083333333333
+      },
+      "mean_background_build_elapsed_ms": 1730.1262333251846,
+      "caller_during_build": {
+        "mean_ms": 4.5017872537100265,
+        "p95_ms": 31.56306173768827
+      }
+    },
+    "4000_k400:LRU+AR14": {
+      "case": {
+        "name": "4000_k400",
+        "customers": 4000,
+        "capacity": 400,
+        "folder": "customer_holdout_4000"
+      },
+      "config": {
+        "label": "LRU+AR14",
+        "method": "LRU",
+        "recall": true,
+        "horizon": 14,
+        "cadence": 14
+      },
+      "requests": 2601,
+      "repeats": 3,
+      "mean_hits": 911.6666666666666,
+      "mean_misses": 1689.3333333333333,
+      "mean_hit_rate": 0.3505062155581187,
+      "mean_background_cpu_ms": 760.4166666666666,
+      "mean_background_reads": 1200.0,
+      "mean_foreground_reads": 1689.3333333333333,
+      "mean_foreground_initialization_ms": 384.70456663829583,
+      "mean_worker_reset_roundtrip_ms": 968.1120000119942,
+      "mean_refreshes_built": 3.0,
+      "mean_swaps": 3.0,
+      "mean_late_ready_builds": 2.0,
+      "mean_calls_during_build": 548.6666666666666,
+      "mean_foreground_commit_ms": 9.761265537235886,
+      "caller": {
+        "mean_ms": 1.802921684276359,
+        "p50_ms": 0.8192540456851324,
+        "p95_ms": 2.0235476161663732,
+        "p99_ms": 38.160027916698404,
+        "max_ms": 57.94182229631891
+      },
+      "service": {
+        "mean_ms": 0.409731040029594,
+        "p50_ms": 0.41419999130691093,
+        "p95_ms": 0.9552000168090066,
+        "p99_ms": 1.3248999991143744,
+        "max_ms": 35.104500013403594
+      },
+      "caller_mean_run_range_ms": [
+        1.47552056839512,
+        2.097914803444463
+      ],
+      "mean_background_startup_cpu_ms": 932.2916666666666,
+      "mean_swap_p95_ms": 1.3095366826746613,
+      "max_logical_active_staging_slots": 800,
+      "background_stages_ms": {
+        "feature_maintenance_ms": 10.59993333183229,
+        "feature_snapshot_ms": 95.41090001584962,
+        "inference_ms": 49.059433319295444,
+        "heap_selection_ms": 5.972866667434573,
+        "staging_load_ms": 606.8323333165608,
+        "worker_wall_ms": 767.9483667016029,
+        "worker_cpu_ms": 734.375
+      },
+      "mean_background_build_elapsed_ms": 1125.96696667606,
+      "caller_during_build": {
+        "mean_ms": 4.821457597388862,
+        "p95_ms": 37.23545023725214
+      }
+    },
+    "4000_k400:LFU": {
+      "case": {
+        "name": "4000_k400",
+        "customers": 4000,
+        "capacity": 400,
+        "folder": "customer_holdout_4000"
+      },
+      "config": {
+        "label": "LFU",
+        "method": "LFU",
+        "recall": false
+      },
+      "requests": 2601,
+      "repeats": 3,
+      "mean_hits": 783.0,
+      "mean_misses": 1818.0,
+      "mean_hit_rate": 0.30103806228373703,
+      "mean_background_cpu_ms": 0.0,
+      "mean_background_reads": 0.0,
+      "mean_foreground_reads": 1818.0,
+      "mean_foreground_initialization_ms": 5142.440533343081,
+      "mean_worker_reset_roundtrip_ms": 0.0,
+      "mean_refreshes_built": 0.0,
+      "mean_swaps": 0.0,
+      "mean_late_ready_builds": 0.0,
+      "mean_calls_during_build": 0.0,
+      "mean_foreground_commit_ms": 8.625065519784888,
+      "caller": {
+        "mean_ms": 0.8459195884746812,
+        "p50_ms": 0.8293282783900698,
+        "p95_ms": 1.581730709100763,
+        "p99_ms": 2.0831933555503688,
+        "max_ms": 2.966972339587907
+      },
+      "service": {
+        "mean_ms": 0.39521185486526966,
+        "p50_ms": 0.43263332918286324,
+        "p95_ms": 0.8750999695621431,
+        "p99_ms": 1.2432333508816857,
+        "max_ms": 1.9408000128654141
+      },
+      "caller_mean_run_range_ms": [
+        0.8199813225688266,
+        0.8892353298446907
+      ],
+      "mean_background_startup_cpu_ms": 0.0,
+      "mean_swap_p95_ms": 0.0,
+      "max_logical_active_staging_slots": 400,
+      "background_stages_ms": {},
+      "mean_background_build_elapsed_ms": 0.0,
+      "caller_during_build": null
+    },
+    "4000_k400:LFU+AR7": {
+      "case": {
+        "name": "4000_k400",
+        "customers": 4000,
+        "capacity": 400,
+        "folder": "customer_holdout_4000"
+      },
+      "config": {
+        "label": "LFU+AR7",
+        "method": "LFU",
+        "recall": true,
+        "horizon": 7,
+        "cadence": 7
+      },
+      "requests": 2601,
+      "repeats": 3,
+      "mean_hits": 1165.0,
+      "mean_misses": 1436.0,
+      "mean_hit_rate": 0.4479046520569012,
+      "mean_background_cpu_ms": 1057.2916666666667,
+      "mean_background_reads": 2000.0,
+      "mean_foreground_reads": 1436.0,
+      "mean_foreground_initialization_ms": 5527.103199992173,
+      "mean_worker_reset_roundtrip_ms": 806.5320333310714,
+      "mean_refreshes_built": 5.0,
+      "mean_swaps": 5.0,
+      "mean_late_ready_builds": 4.0,
+      "mean_calls_during_build": 1073.0,
+      "mean_foreground_commit_ms": 9.482266982862106,
+      "caller": {
+        "mean_ms": 2.524570838444882,
+        "p50_ms": 0.8208171930164099,
+        "p95_ms": 14.93700516099731,
+        "p99_ms": 41.818586857213326,
+        "max_ms": 57.6904989235724
+      },
+      "service": {
+        "mean_ms": 0.4013511466895883,
+        "p50_ms": 0.4057000041939318,
+        "p95_ms": 0.9836000002299746,
+        "p99_ms": 1.3849000097252429,
+        "max_ms": 43.749433340659984
+      },
+      "caller_mean_run_range_ms": [
+        2.04911572348093,
+        3.3767759551192817
+      ],
+      "mean_background_startup_cpu_ms": 760.4166666666666,
+      "mean_swap_p95_ms": 1.0667733227213223,
+      "max_logical_active_staging_slots": 800,
+      "background_stages_ms": {
+        "feature_maintenance_ms": 11.211633313602457,
+        "feature_snapshot_ms": 174.19430000397065,
+        "inference_ms": 74.74000001093373,
+        "heap_selection_ms": 9.786666681369146,
+        "staging_load_ms": 793.6395999859087,
+        "worker_wall_ms": 1063.6629000267324,
+        "worker_cpu_ms": 1026.0416666666667
+      },
+      "mean_background_build_elapsed_ms": 1553.4487332915887,
+      "caller_during_build": {
+        "mean_ms": 4.434484064275347,
+        "p95_ms": 33.31286988977807
+      }
+    },
+    "4000_k400:LFU+AR14": {
+      "case": {
+        "name": "4000_k400",
+        "customers": 4000,
+        "capacity": 400,
+        "folder": "customer_holdout_4000"
+      },
+      "config": {
+        "label": "LFU+AR14",
+        "method": "LFU",
+        "recall": true,
+        "horizon": 14,
+        "cadence": 14
+      },
+      "requests": 2601,
+      "repeats": 3,
+      "mean_hits": 934.3333333333334,
+      "mean_misses": 1666.6666666666667,
+      "mean_hit_rate": 0.3592208125080097,
+      "mean_background_cpu_ms": 812.5,
+      "mean_background_reads": 1200.0,
+      "mean_foreground_reads": 1666.6666666666667,
+      "mean_foreground_initialization_ms": 7805.618466654171,
+      "mean_worker_reset_roundtrip_ms": 1214.2820333441098,
+      "mean_refreshes_built": 3.0,
+      "mean_swaps": 3.0,
+      "mean_late_ready_builds": 2.0,
+      "mean_calls_during_build": 590.0,
+      "mean_foreground_commit_ms": 11.480432973864177,
+      "caller": {
+        "mean_ms": 4.949312732952661,
+        "p50_ms": 1.056203036569059,
+        "p95_ms": 23.690217853679012,
+        "p99_ms": 55.005821535208575,
+        "max_ms": 71.23904273612425
+      },
+      "service": {
+        "mean_ms": 0.5469766883145529,
+        "p50_ms": 0.5342999938875437,
+        "p95_ms": 1.3405000014851491,
+        "p99_ms": 1.9591666641645133,
+        "max_ms": 47.29466668019692
+      },
+      "caller_mean_run_range_ms": [
+        1.6460613477969759,
+        9.747135017610734
+      ],
+      "mean_background_startup_cpu_ms": 1197.9166666666667,
+      "mean_swap_p95_ms": 1.3932533232339968,
+      "max_logical_active_staging_slots": 800,
+      "background_stages_ms": {
+        "feature_maintenance_ms": 11.41276666506504,
+        "feature_snapshot_ms": 101.63283332561453,
+        "inference_ms": 54.19213334486509,
+        "heap_selection_ms": 6.731233307315658,
+        "staging_load_ms": 658.2312333436372,
+        "worker_wall_ms": 832.2571666600803,
+        "worker_cpu_ms": 776.0416666666666
+      },
+      "mean_background_build_elapsed_ms": 1281.578866687293,
+      "caller_during_build": {
+        "mean_ms": 6.010873180658083,
+        "p95_ms": 46.0830878621588
+      }
+    }
+  },
+  "methodology": [
+    "Actual caller thread, separate spawned builder process, and publisher thread run concurrently. No refresh duration is added to caller latency.",
+    "Caller latency is scheduled arrival to record retrieval, including queue/wakeup time, lock waits, file I/O and actual contention. Service latency separately measures get() start to completion. Transaction updates occur after the response boundary and can affect later requests.",
+    "A declared synthetic within-day arrival schedule preserves source order because real call timestamps do not exist. Compressed-day pace is configurable; these are local retrieval microbenchmarks, not telephone round trips.",
+    "All methods warm the active cache using only pre-test requests. Initial AR construction occurs before request arrivals and is counted as background work; its publication still uses the measured swap path. Regular builds start before scheduled noon, and late-ready snapshots publish when ready while the old cache continues serving.",
+    "AR7 means H=7 days with seven-day refresh cadence; AR14 means H=14 with fourteen-day cadence. These are joint configurations, not an isolated horizon experiment. Top-K selection uses the frozen original models, no parameter tuning on evaluation customers.",
+    "Each base method admits real misses. AR periodically replaces its active membership with model-selected records; the base FIFO/LRU/LFU policy operates between swaps. LFU uses resident access counts, reset to one for newly admitted/prefetched entries; ties use oldest access order.",
+    "Builder consumes only the committed event prefix captured at submission. Feature maintenance and read-only forecast extraction, inference, bounded-heap selection, selected-file loads and worker CPU are background costs. Parent turnaround also includes IPC/queueing. Forecast extraction does not advance the ingestion clock. Background feature state is kept in memory and can be reconstructed from the source journal; no per-refresh checkpoint writes are performed.",
+    "Writes arriving during a build are replayed into staging under a measured publication lock, versions are validated, and active reference is swapped. Lock reconciliation is O(K + deltas), not literally zero. Failed validation leaves the old active cache intact.",
+    "Caller file reads and speculative background reads are reported separately. Background startup/history reconstruction and foreground warm initialization are separate from caller latency. Equal active capacity allows extra staging/feature/model/process memory; logical record-slot counts are not physical RAM measurements.",
+    "OS filesystem is warmed equally. Repeated timing runs rotate method order; readiness and hits can vary with scheduling. Percentile summaries average per-trial percentiles. No future-request labels are used by the runtime builder.",
+    "Source loan events are proxy requests with inferred dates and customer-grouped same-day rows. The cohorts and dates have been examined previously; this comparison is exploratory and not independent production evidence."
+  ]
+}

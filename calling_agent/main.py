@@ -2,13 +2,15 @@ from __future__ import annotations
 
 import os
 import sys
+from pathlib import Path
 
 from dotenv import load_dotenv
 import uvicorn
 
 
 if __name__ == "__main__":
-    load_dotenv()
+    project_root = Path(__file__).resolve().parent
+    load_dotenv(project_root / ".env")
     if len(sys.argv) > 1 and sys.argv[1] == "call":
         if len(sys.argv) != 3:
             raise SystemExit("Usage: python main.py call +15551234567")

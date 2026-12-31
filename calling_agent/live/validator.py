@@ -16,6 +16,7 @@ class LiveCallState:
     phone_digits: int = 11
     clarification_failures: dict[str, int] = field(default_factory=dict)
     storage_failures: dict[str, int] = field(default_factory=dict)
+    verified_values: dict[str, str] = field(default_factory=dict)
 
 
 class FormValidator:
